@@ -218,6 +218,7 @@ blockquote cite { display: block; margin-top: 12px; color: #8a672f; font-family:
 .scope-list { padding: 30px 34px; background: var(--paper-deep); border-top: 3px solid var(--brass); }
 .list-title { margin-bottom: 14px; font-family: var(--serif); font-size: 1.35rem; }
 .scope-list li { padding: 13px 0; }
+.scope-link { color: #8b672f; text-decoration: underline; text-underline-offset: 3px; }
 .process-section { padding: 94px 0 105px; background: var(--paper-deep); border-block: 1px solid var(--line); }
 .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; padding: 0; margin: 0; list-style: none; counter-reset: none; }
 .process-grid li { padding-top: 24px; border-top: 1px solid #c9c1b3; }
