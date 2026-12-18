@@ -23,6 +23,11 @@ const site = useSiteContent()
  * renvoie à la recherche Google sur l'adresse exacte, qui, elle, est juste.
  */
 const ENTITY_ID = 'https://claraleconteavocat.com/#cabinet'
+// Fiche Google (établissement « Clara Leconte Avocat ») et profil Alexia.
+const SAME_AS = [
+  'https://www.google.com/maps?cid=4048833045791016770',
+  'https://www.alexia.fr/avocat-1639165/clara-leconte.htm'
+]
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.identity.address}, ${site.identity.postalCity}`)}`
 
 useHead({
@@ -55,11 +60,20 @@ useHead({
       // site : c'est ce qui rattache le cabinet à une question posée
       // (« avocate divorce Marseille ») plutôt qu'à son seul nom.
       knowsAbout: site.expertises.map(item => item.title),
+      // Les profils tenus ailleurs : c'est ce qui permet à un moteur (et à un
+      // assistant qui cite ses sources) de reconnaître que la fiche Google, la
+      // fiche Alexia et ce site parlent de la même avocate. N'ajouter ici que
+      // des profils VÉRIFIÉS comme étant les siens (relevés le 18/12/2026).
+      sameAs: SAME_AS,
       founder: {
         '@type': 'Person',
+        '@id': 'https://claraleconteavocat.com/#clara-leconte',
         name: site.identity.name,
         jobTitle: site.identity.profession,
-        memberOf: { '@type': 'Organization', name: site.identity.bar }
+        url: 'https://claraleconteavocat.com/cabinet',
+        memberOf: { '@type': 'Organization', name: site.identity.bar },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université de Corse' },
+        sameAs: SAME_AS
       }
     })
   }]
