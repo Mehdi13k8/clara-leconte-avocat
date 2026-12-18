@@ -44,6 +44,7 @@
       "image": "/images/hall-marbre.webp",
       "imageAlt": "Hall de palais de justice, cadre des audiences familiales",
       "points": ["Divorce et séparation", "Résidence de l’enfant et autorité parentale", "Assistance éducative", "Protection de l’enfant"],
+      "pointLinks": { "Divorce et séparation": "/divorce-marseille" },
       "process": ["Évaluation de votre situation familiale, des enjeux pour les enfants et des pièces déjà disponibles.", "Présentation des voies amiables ou contentieuses possibles et des étapes prévisibles pour votre dossier.", "Accompagnement dans les échanges et représentation devant le juge aux affaires familiales, avec un suivi régulier."]
     },
     {

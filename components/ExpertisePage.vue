@@ -2,6 +2,9 @@
 const props = defineProps<{ expertise: ReturnType<typeof useSiteContent>['expertises'][number] }>()
 const site = useSiteContent()
 const others = computed(() => site.expertises.filter(item => item.slug !== props.expertise.slug))
+// Une matière peut renvoyer certains de ses points vers une page dédiée
+// (Divorce et séparation → /divorce-marseille). Champ facultatif dans site.json.
+const pointLinks = computed(() => ('pointLinks' in props.expertise ? props.expertise.pointLinks : {}) as Record<string, string>)
 </script>
 
 <template>
@@ -30,7 +33,7 @@ const others = computed(() => site.expertises.filter(item => item.slug !== props
         <div class="scope-list">
           <p class="list-title">Le cabinet intervient notamment pour</p>
           <ul>
-            <li v-for="point in expertise.points" :key="point">{{ point }}</li>
+            <li v-for="point in expertise.points" :key="point"><NuxtLink v-if="pointLinks[point]" :to="pointLinks[point]" class="scope-link">{{ point }} →</NuxtLink><template v-else>{{ point }}</template></li>
           </ul>
         </div>
       </div>
