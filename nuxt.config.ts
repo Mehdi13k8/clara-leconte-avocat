@@ -42,7 +42,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/cabinet', '/domaines-dintervention', '/responsabilite-civile', '/droit-famille', '/droit-civil-commercial', '/divorce-marseille', '/honoraires', '/contact', '/mentions-legales', '/politique-confidentialite']
+      routes: ['/', '/cabinet', '/domaines-dintervention', '/responsabilite-civile', '/droit-famille', '/droit-civil-commercial', '/divorce-marseille', '/residence-enfants-pension-alimentaire', '/honoraires', '/contact', '/mentions-legales', '/politique-confidentialite']
     }
   }
 })
