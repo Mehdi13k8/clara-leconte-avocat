@@ -22,5 +22,21 @@ export function useMarketing() {
     window.fbq?.('track', 'Contact')
   }
 
-  return { trackContactConversion }
+  /**
+   * Clic sur un lien `tel:` (branché dans plugins/phone-tracking.client.ts).
+   * Pas d'événement Meta « Contact » : un clic n'est pas une prise de contact.
+   * Aucune donnée personnelle : voir utils/phoneTracking.ts.
+   */
+  function trackPhoneConversion() {
+    if (!import.meta.client) return
+    try {
+      for (const args of phoneClickGtagCalls(config.googleAdsPhoneConversion)) {
+        window.gtag?.(...args)
+      }
+    } catch {
+      // Une balise cassée ne doit jamais empêcher l'appel.
+    }
+  }
+
+  return { trackContactConversion, trackPhoneConversion }
 }

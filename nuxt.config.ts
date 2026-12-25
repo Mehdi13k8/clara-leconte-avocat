@@ -10,6 +10,8 @@ export default defineNuxtConfig({
       gaMeasurementId: '',
       googleAdsId: 'AW-18410000471',
       googleAdsContactConversion: 'AW-18410000471/1Q_CCKfF7-wcENegycpE',
+      // « Clara – Clic téléphone (site) » ; vide tant que l'action n'existe pas : seul phone_click part.
+      googleAdsPhoneConversion: '',
       metaPixelId: '1035859629161485'
     }
   },
