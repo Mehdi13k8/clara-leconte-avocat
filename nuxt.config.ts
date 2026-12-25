@@ -10,6 +10,8 @@ export default defineNuxtConfig({
       gaMeasurementId: '',
       googleAdsId: 'AW-18410000471',
       googleAdsContactConversion: 'AW-18410000471/1Q_CCKfF7-wcENegycpE',
+      // Action Google Ads « Clara – Clic téléphone (site) », créée le 25/12/2026.
+      googleAdsPhoneConversion: 'AW-18410000471/3iJhCNDVsNQdENegycpE',
       metaPixelId: '1035859629161485'
     }
   },
